@@ -22,9 +22,7 @@ body {
  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
 }
 
-h1 {
- text-align: center;
-}
+h1 { text-align: center; }
 
 label {
  font-weight: 600;
@@ -55,16 +53,9 @@ select {
  display: flex;
  justify-content: space-between;
  align-items: center;
- transition: 0.2s;
 }
 
-.card:hover {
- transform: scale(1.02);
-}
-
-.card span {
- font-weight: 600;
-}
+.card span { font-weight: 600; }
 
 .card input {
  width: 60px;
@@ -86,13 +77,22 @@ button {
  cursor: pointer;
 }
 
-button:hover {
- background: #155ec0;
+button:disabled {
+ background: #999;
+ cursor: not-allowed;
 }
 
 .success {
  text-align: center;
  color: green;
+ margin-top: 10px;
+ display: none;
+ font-weight: 600;
+}
+
+.error {
+ text-align: center;
+ color: red;
  margin-top: 10px;
  display: none;
  font-weight: 600;
@@ -160,75 +160,69 @@ button:hover {
 <label>Product Quantities</label>
 
 <div class="products">
-
-<div class="card"><span>RAC</span><input type="number" id="rac" min="0" value="0"></div>
-<div class="card"><span>WAC</span><input type="number" id="wac" min="0" value="0"></div>
-<div class="card"><span>DC</span><input type="number" id="dc" min="0" value="0"></div>
-<div class="card"><span>FF</span><input type="number" id="ff" min="0" value="0"></div>
-<div class="card"><span>35FF</span><input type="number" id="35ff" min="0" value="0"></div>
-<div class="card"><span>SBS</span><input type="number" id="sbs" min="0" value="0"></div>
-<div class="card"><span>FHD</span><input type="number" id="fhd" min="0" value="0"></div>
-<div class="card"><span>UHD</span><input type="number" id="uhd" min="0" value="0"></div>
-<div class="card"><span>QNED</span><input type="number" id="qned" min="0" value="0"></div>
-<div class="card"><span>OLED</span><input type="number" id="oled" min="0" value="0"></div>
-<div class="card"><span>FLWM</span><input type="number" id="flwm" min="0" value="0"></div>
-<div class="card"><span>TLWM</span><input type="number" id="tlwm" min="0" value="0"></div>
-<div class="card"><span>SAWM</span><input type="number" id="sawm" min="0" value="0"></div>
-<div class="card"><span>SOUNDBAR</span><input type="number" id="soundbar" min="0" value="0"></div>
-<div class="card"><span>XBOOM</span><input type="number" id="xboom" min="0" value="0"></div>
-<div class="card"><span>WPR</span><input type="number" id="wpr" min="0" value="0"></div>
-<div class="card"><span>MWO</span><input type="number" id="mwo" min="0" value="0"></div>
-<div class="card"><span>DWASH</span><input type="number" id="dwash" min="0" value="0"></div>
-
+<div class="card"><span>RAC</span><input type="number" id="rac" value="0"></div>
+<div class="card"><span>WAC</span><input type="number" id="wac" value="0"></div>
+<div class="card"><span>DC</span><input type="number" id="dc" value="0"></div>
+<div class="card"><span>FF</span><input type="number" id="ff" value="0"></div>
+<div class="card"><span>35FF</span><input type="number" id="35ff" value="0"></div>
+<div class="card"><span>SBS</span><input type="number" id="sbs" value="0"></div>
+<div class="card"><span>FHD</span><input type="number" id="fhd" value="0"></div>
+<div class="card"><span>UHD</span><input type="number" id="uhd" value="0"></div>
+<div class="card"><span>QNED</span><input type="number" id="qned" value="0"></div>
+<div class="card"><span>OLED</span><input type="number" id="oled" value="0"></div>
+<div class="card"><span>FLWM</span><input type="number" id="flwm" value="0"></div>
+<div class="card"><span>TLWM</span><input type="number" id="tlwm" value="0"></div>
+<div class="card"><span>SAWM</span><input type="number" id="sawm" value="0"></div>
+<div class="card"><span>SOUNDBAR</span><input type="number" id="soundbar" value="0"></div>
+<div class="card"><span>XBOOM</span><input type="number" id="xboom" value="0"></div>
+<div class="card"><span>WPR</span><input type="number" id="wpr" value="0"></div>
+<div class="card"><span>MWO</span><input type="number" id="mwo" value="0"></div>
+<div class="card"><span>DWASH</span><input type="number" id="dwash" value="0"></div>
 </div>
 
-<button onclick="submitData()">Submit</button>
+<button id="submitBtn" onclick="submitData()">Submit</button>
 
 <div class="success" id="successMsg">Submitted Successfully ✅</div>
+<div class="error" id="errorMsg"></div>
 
 </div>
 
 <script>
 
-// Reset form
 function clearForm() {
  document.querySelectorAll("input").forEach(i => i.value = 0);
 }
 
-// Reset when store changes
 document.getElementById("store").addEventListener("change", clearForm);
 
 function submitData() {
+
+const btn = document.getElementById("submitBtn");
+if (btn.disabled) return;
+
+// lock button
+btn.disabled = true;
+btn.innerText = "Submitting...";
 
 const store = document.getElementById("store").value.trim();
 const brand = document.getElementById("brand").value.trim();
 
 if (!store || !brand) {
  alert("Please select Store and Brand");
+ btn.disabled = false;
+ btn.innerText = "Submit";
  return;
 }
 
 const data = {
-store: store,
-brand: brand,
-RAC: rac.value,
-WAC: wac.value,
-DC: dc.value,
-FF: ff.value,
+store, brand,
+RAC: rac.value, WAC: wac.value, DC: dc.value, FF: ff.value,
 "35FF": document.getElementById("35ff").value,
-SBS: sbs.value,
-FHD: fhd.value,
-UHD: uhd.value,
-QNED: qned.value,
-OLED: oled.value,
-FLWM: flwm.value,
-TLWM: tlwm.value,
-SAWM: sawm.value,
-SOUNDBAR: soundbar.value,
-XBOOM: xboom.value,
-WPR: wpr.value,
-MWO: mwo.value,
-DWASH: dwash.value
+SBS: sbs.value, FHD: fhd.value, UHD: uhd.value,
+QNED: qned.value, OLED: oled.value,
+FLWM: flwm.value, TLWM: tlwm.value, SAWM: sawm.value,
+SOUNDBAR: soundbar.value, XBOOM: xboom.value,
+WPR: wpr.value, MWO: mwo.value, DWASH: dwash.value
 };
 
 fetch("https://script.google.com/macros/s/AKfycbwC7BLe9TWBRZ6WMn0vSKtS7D2VsReLzi2dH8bn2KGnXL4eEjT375nLKfCwBVmeqI_Uyg/exec", {
@@ -236,18 +230,33 @@ fetch("https://script.google.com/macros/s/AKfycbwC7BLe9TWBRZ6WMn0vSKtS7D2VsReLzi
  body: JSON.stringify(data)
 })
 .then(res => res.text())
-.then(() => {
+.then(res => {
 
+document.getElementById("errorMsg").style.display = "none";
+
+if (res === "DUPLICATE") {
+ document.getElementById("errorMsg").innerText =
+ "⚠️ Already submitted for this store & brand today";
+ document.getElementById("errorMsg").style.display = "block";
+} else {
  document.getElementById("successMsg").style.display = "block";
-
  clearForm();
 
  setTimeout(() => {
   document.getElementById("successMsg").style.display = "none";
  }, 2000);
+}
+
+// unlock button
+btn.disabled = false;
+btn.innerText = "Submit";
 
 })
-.catch(() => alert("Error submitting ❌"));
+.catch(() => {
+ alert("Error submitting ❌");
+ btn.disabled = false;
+ btn.innerText = "Submit";
+});
 
 }
 
