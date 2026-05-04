@@ -6,156 +6,199 @@
 <title>AVL APRIL DATA</title>
 
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        background: #f0f2f5;
-        margin: 0;
-        padding: 20px;
-    }
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #eef2f7, #e3ebf5);
+    margin: 0;
+    padding: 20px;
+}
 
-    .form-container {
-        max-width: 600px;
-        margin: auto;
-        background: white;
-        padding: 25px;
-        border-radius: 10px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
+/* Container */
+.container {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
 
-    h1 {
-        text-align: center;
-        color: #202124;
-    }
+/* Title */
+h1 {
+    text-align: center;
+    color: #202124;
+}
 
-    label {
-        display: block;
-        margin-top: 15px;
-        font-weight: bold;
-    }
+/* Labels */
+label {
+    font-weight: 600;
+    margin-top: 18px;
+    display: block;
+}
 
-    select, input {
-        width: 100%;
-        padding: 10px;
-        margin-top: 5px;
-        border-radius: 6px;
-        border: 1px solid #ccc;
-    }
+/* Dropdowns */
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-top: 6px;
+    background: #f9fafc;
+}
 
-    .product-grid {
-        margin-top: 15px;
-    }
+/* Product Grid */
+.products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 15px;
+}
 
-    .product-item {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 10px;
-    }
+/* Product Card */
+.card {
+    background: #f7f9fc;
+    padding: 14px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.05);
+    transition: 0.2s;
+}
 
-    .product-item span {
-        font-weight: 500;
-    }
+.card:hover {
+    transform: scale(1.02);
+}
 
-    button {
-        width: 100%;
-        padding: 12px;
-        margin-top: 20px;
-        background: #1a73e8;
-        color: white;
-        border: none;
-        border-radius: 6px;
-        font-size: 16px;
-        cursor: pointer;
-    }
+.card span {
+    font-weight: 600;
+    color: #333;
+}
 
-    button:hover {
-        background: #1669c1;
-    }
+/* Input */
+.card input {
+    width: 65px;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* Button */
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #155ec0;
+}
+
+/* Success Message */
+.success {
+    text-align: center;
+    color: green;
+    margin-top: 10px;
+    display: none;
+}
+
 </style>
-
 </head>
+
 <body>
 
-<div class="form-container">
+<div class="container">
 
-    <h1>AVL APRIL DATA</h1>
+<h1>AVL APRIL DATA</h1>
 
-    <!-- Store Name -->
-    <label>Store Name</label>
-    <select id="store">
-        <option value="">Select Store</option>
-        <option>Deoria</option>
-        <option>Basti</option>
-        <option>Allahabad</option>
-    </select>
+<!-- Store -->
+<label>Store Name</label>
+<select id="store">
+    <option value="">Select Store</option>
+    <option>Deoria</option>
+    <option>Basti</option>
+    <option>Allahabad</option>
+</select>
 
-    <!-- Brand -->
-    <label>Brand</label>
-    <select id="brand">
-        <option value="">Select Brand</option>
-        <option>LG</option>
-        <option>Samsung</option>
-        <option>Voltas</option>
-    </select>
+<!-- Brand -->
+<label>Brand</label>
+<select id="brand">
+    <option value="">Select Brand</option>
+    <option>LG</option>
+    <option>Samsung</option>
+    <option>Voltas</option>
+</select>
 
-    <!-- Product Types -->
-    <label>Product Type & Quantity</label>
-    <div class="product-grid">
+<!-- Products -->
+<label>Product Quantities</label>
 
-        <div class="product-item">
-            <span>RAC</span>
-            <input type="number" min="0" value="0" id="rac">
-        </div>
+<div class="products">
 
-        <div class="product-item">
-            <span>WAC</span>
-            <input type="number" min="0" value="0" id="wac">
-        </div>
+<div class="card"> <span>RAC</span> <input type="number" id="rac" min="0" value="0"> </div>
+<div class="card"> <span>WAC</span> <input type="number" id="wac" min="0" value="0"> </div>
+<div class="card"> <span>DC</span> <input type="number" id="dc" min="0" value="0"> </div>
+<div class="card"> <span>SBS</span> <input type="number" id="sbs" min="0" value="0"> </div>
+<div class="card"> <span>OLED</span> <input type="number" id="oled" min="0" value="0"> </div>
+<div class="card"> <span>QNED</span> <input type="number" id="qned" min="0" value="0"> </div>
 
-        <div class="product-item">
-            <span>DC</span>
-            <input type="number" min="0" value="0" id="dc">
-        </div>
+</div>
 
-        <div class="product-item">
-            <span>SBS</span>
-            <input type="number" min="0" value="0" id="sbs">
-        </div>
+<!-- Submit -->
+<button onclick="submitData()">Submit</button>
 
-        <div class="product-item">
-            <span>OLED</span>
-            <input type="number" min="0" value="0" id="oled">
-        </div>
-
-        <div class="product-item">
-            <span>QNED</span>
-            <input type="number" min="0" value="0" id="qned">
-        </div>
-
-    </div>
-
-    <!-- Submit -->
-    <button onclick="submitForm()">Submit</button>
+<div class="success" id="successMsg">Submitted Successfully ✅</div>
 
 </div>
 
 <script>
-function submitForm() {
-    const data = {
-        store: document.getElementById("store").value,
-        brand: document.getElementById("brand").value,
-        RAC: document.getElementById("rac").value,
-        WAC: document.getElementById("wac").value,
-        DC: document.getElementById("dc").value,
-        SBS: document.getElementById("sbs").value,
-        OLED: document.getElementById("oled").value,
-        QNED: document.getElementById("qned").value,
-    };
 
-    console.log("Form Data:", data);
-    alert("Data Submitted! Check console.");
+function submitData() {
 
-    // You can later connect this to Google Sheets or backend
+const store = document.getElementById("store").value;
+const brand = document.getElementById("brand").value;
+
+if (!store || !brand) {
+    alert("Please select Store and Brand");
+    return;
 }
+
+const data = {
+    store: store,
+    brand: brand,
+    RAC: document.getElementById("rac").value,
+    WAC: document.getElementById("wac").value,
+    DC: document.getElementById("dc").value,
+    SBS: document.getElementById("sbs").value,
+    OLED: document.getElementById("oled").value,
+    QNED: document.getElementById("qned").value
+};
+
+fetch("YOUR_WEB_APP_URL", {
+    method: "POST",
+    body: JSON.stringify(data)
+})
+.then(res => res.text())
+.then(() => {
+
+    document.getElementById("successMsg").style.display = "block";
+
+    // reset values
+    document.querySelectorAll("input").forEach(i => i.value = 0);
+
+})
+.catch(() => alert("Error submitting ❌"));
+
+}
+
 </script>
 
 </body>
